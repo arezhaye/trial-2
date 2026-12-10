@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -281,7 +280,6 @@ footer {
 
 <main>
 
-<!-- DASHBOARD -->
 <section id="dashboard" class="active">
 
 <h2>Welcome to StudyHub! 👋</h2>
@@ -325,7 +323,6 @@ footer {
 </section>
 
 
-<!-- TASK MANAGER -->
 <section id="tasks">
 
 <h2>📋 My Tasks</h2>
@@ -346,7 +343,6 @@ footer {
 </section>
 
 
-<!-- NOTES -->
 <section id="notes">
 
 <h2>📝 My Notes</h2>
@@ -368,7 +364,6 @@ footer {
 </section>
 
 
-<!-- FLASHCARDS -->
 <section id="flashcards">
 
 <h2>📖 Flashcards</h2>
@@ -402,7 +397,6 @@ footer {
 </section>
 
 
-<!-- TIMER -->
 <section id="timerPage">
 
 <h2>⏱ Study Timer</h2>
@@ -430,7 +424,6 @@ footer {
 </section>
 
 
-<!-- PROGRESS -->
 <section id="progressPage">
 
 <h2>📊 My Progress</h2>
@@ -463,7 +456,6 @@ footer {
 
 <script>
 
-// PAGE NAVIGATION
 
 function showPage(page,button) {
     document.querySelectorAll("main section").forEach(s=>{
@@ -480,7 +472,6 @@ function showPage(page,button) {
 }
 
 
-// STORAGE
 
 function getData(key) {
     return JSON.parse(localStorage.getItem(key) || "[]");
@@ -491,7 +482,6 @@ function saveData(key,data) {
 }
 
 
-// TASK MANAGER
 
 let tasks = getData("studyTasks");
 
@@ -569,8 +559,6 @@ function deleteTask(index) {
 }
 
 
-// NOTES
-
 let notes = getData("studyNotes");
 
 function addNote() {
@@ -626,7 +614,6 @@ function renderNotes() {
 }
 
 
-// FLASHCARDS
 
 let flashcards=getData("studyCards");
 let currentCard=0;
@@ -694,7 +681,6 @@ function previousCard() {
 }
 
 
-// STUDY TIMER
 
 let seconds=1500;
 let timerInterval=null;
@@ -741,8 +727,6 @@ function setBreak() {
 }
 
 
-// DASHBOARD AND PROGRESS
-
 function updateDashboard() {
     let completed=tasks.filter(t=>t.done).length;
 
@@ -766,8 +750,6 @@ function updateDashboard() {
 }
 
 
-// MOTIVATIONAL QUOTES
-
 let quotes=[
     "Success starts with small steps. Keep going!",
     "Your future depends on what you learn today.",
@@ -782,8 +764,6 @@ function newQuote() {
     document.getElementById("quote").textContent=quotes[random];
 }
 
-
-// INITIALIZE WEBSITE
 
 renderTasks();
 renderNotes();
